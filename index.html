@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Oracle</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #050505;
+    font-family: 'Inter', sans-serif;
+}
+.font-serif-custom {
+    font-family: 'Playfair Display', serif;
+}
+input:focus {
+    outline: none;
+}
+.fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #050505 inset !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+.spin-slow {
+    animation: spin 90s linear infinite;
+}
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+.carousel-content {
+    transition: opacity 0.3s ease;
+}
+.carousel-content.fading {
+    opacity: 0;
+}
+</style>
+</head>
+<body class="w-full h-[100dvh] text-neutral-300 flex flex-col antialiased relative">
+
+<div class="fixed inset-0 z-[-1] flex items-center justify-center overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(25,25,25,0.8)_0%,rgba(5,5,5,1)_60%)]"></div>
+    <svg class="w-[180vw] h-[180vw] max-w-[900px] max-h-[900px] spin-slow text-neutral-800 opacity-30" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.15">
+        <circle cx="50" cy="50" r="48" stroke-dasharray="1 1.5"/>
+        <circle cx="50" cy="50" r="42"/>
+        <circle cx="50" cy="50" r="34" stroke-dasharray="3 2"/>
+        <circle cx="50" cy="50" r="26"/>
+        <path d="M50 2 L50 98 M2 50 L98 50 M16 16 L84 84 M16 84 L84 16"/>
+        <polygon points="50,8 86.3,71 13.7,71" fill="none"/>
+        <polygon points="50,92 13.7,29 86.3,29" fill="none"/>
+    </svg>
+</div>
+
+<header class="flex justify-between items-center px-8 py-8 w-full shrink-0 z-10 relative">
+    <div class="text-[11px] font-serif-custom italic tracking-[0.15em] text-neutral-400" id="brandText">Oracle</div>
+    <button id="langToggle" class="text-[10px] font-medium tracking-[0.2em] px-4 py-2 border border-neutral-700 rounded-sm text-neutral-400 hover:text-neutral-200 active:bg-neutral-900 transition-colors uppercase">ID</button>
+</header>
+
+<main class="flex-1 flex flex-col justify-center items-center px-8 w-full overflow-hidden relative pb-8">
+    
+    <div id="inputPhase" class="w-full max-w-sm flex flex-col gap-14 transition-opacity duration-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div class="flex flex-col gap-6 text-center">
+            <h1 class="text-3xl font-serif-custom text-neutral-100" id="titleText">Astral Resonance</h1>
+            <p class="text-xs text-neutral-500 font-light tracking-wide" id="subText">Enter your given name to reveal the alignment</p>
+        </div>
+        
+        <div class="relative w-full mt-6">
+            <input type="text" id="nameInput" class="w-full bg-transparent border-b border-neutral-800 pb-5 pt-3 text-center text-2xl font-serif-custom text-neutral-100 placeholder-neutral-800 focus:border-neutral-500 transition-colors rounded-none" autocomplete="off" spellcheck="false" autocorrect="off">
+        </div>
+
+        <button id="actionBtn" class="w-full border border-neutral-500 bg-transparent text-neutral-200 py-5 mt-10 text-[11px] font-medium tracking-[0.2em] uppercase active:bg-neutral-800 transition-colors">
+            Reveal
+        </button>
+    </div>
+
+    <div id="resultPhase" class="w-full max-w-sm hidden flex-col h-full relative z-10">
+        <div class="flex flex-col gap-5 text-center shrink-0 mb-10 mt-6">
+            <div class="text-[10px] font-medium tracking-[0.2em] text-neutral-600 uppercase" id="resultLabel">Crystals Reflecting Your Name</div>
+            <div id="resultOutput" class="text-2xl font-serif-custom text-neutral-100 leading-relaxed flex flex-wrap justify-center gap-x-4 gap-y-5"></div>
+        </div>
+        
+        <div class="flex-1 flex flex-col justify-center border-t border-neutral-900 mt-4 relative">
+            <div class="text-[10px] font-medium tracking-[0.2em] text-neutral-600 uppercase text-center absolute top-8 left-0 right-0" id="profileLabel">Resonance Reading</div>
+            
+            <div class="flex items-center justify-between w-full mt-16 px-2">
+                <button id="prevBtn" class="p-4 text-neutral-600 hover:text-neutral-200 transition-colors disabled:opacity-20 shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                
+                <div id="slideContent" class="flex-1 flex flex-col items-center text-center px-4 min-h-[180px] justify-center carousel-content">
+                    
+                </div>
+                
+                <button id="nextBtn" class="p-4 text-neutral-600 hover:text-neutral-200 transition-colors disabled:opacity-20 shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            
+            <div id="slideIndicator" class="text-[10px] text-neutral-700 tracking-[0.2em] font-medium text-center mt-10"></div>
+        </div>
+
+        <div class="shrink-0 pt-8 pb-2 mt-auto">
+            <button id="resetBtn" class="w-full border border-neutral-700 bg-transparent text-neutral-400 py-5 text-[10px] font-medium tracking-[0.2em] uppercase active:bg-neutral-900 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+</main>
+
+<script>
+const dict = {
+    en: {
+        brand: "Oracle",
+        title: "Astral Resonance",
+        sub: "Enter your given name to reveal the alignment",
+        btn: "Reveal",
+        toggle: "ID",
+        processing: "Aligning",
+        result: "Crystals Reflecting Your Name",
+        profile: "Resonance Reading",
+        reset: "Close"
+    },
+    id: {
+        brand: "Oracle",
+        title: "Resonansi Astral",
+        sub: "Masukkan nama lahir untuk mengungkap penyelarasan",
+        btn: "Ungkap",
+        toggle: "EN",
+        processing: "Menyelaraskan",
+        result: "Kristal Cerminan Namamu",
+        profile: "Pembacaan Resonansi",
+        reset: "Tutup"
+    }
+};
+
+const stonesData = {
+    zyro: {
+        en: "You easily adapt to new situations. When things get messy, you are often the one who can think clearly and find a way out.",
+        id: "Kamu gampang menyesuaikan diri di lingkungan baru. Saat suasana lagi kacau, kamu biasanya yang paling bisa berpikir jernih dan cari jalan keluar."
+    },
+    nexo: {
+        en: "You are good at bringing people together. Friends often come to you when they need someone who truly listens and understands.",
+        id: "Kamu jago menyatukan orang orang yang berbeda. Teman teman sering datang ke kamu saat butuh pendengar yang benar benar paham."
+    },
+    kyon: {
+        en: "You keep a lot of your true talents hidden. You prefer to observe first and only show what you can do when you feel safe.",
+        id: "Kamu pintar menyembunyikan bakat aslimu. Kamu lebih suka mengamati dulu dan baru unjuk gigi pas merasa benar benar nyaman."
+    },
+    flux: {
+        en: "You easily pick up on how other people are feeling. This makes you a caring friend, but sometimes it makes you feel drained.",
+        id: "Kamu gampang banget ketularan emosi orang lain. Ini bikin kamu jadi teman yang peduli, tapi kadang bikin gampang capek sendiri."
+    },
+    pyro: {
+        en: "You have a quiet but strong energy inside. Once you find something you really care about, no one can stop you from getting it.",
+        id: "Ada semangat besar di dalam dirimu yang jarang kelihatan. Tapi kalau kamu udah fokus sama satu hal yang disuka, nggak ada yang bisa menghentikanmu."
+    },
+    veno: {
+        en: "You like to take your time and think things through. You rarely make reckless choices because you want to know all the facts first.",
+        id: "Kamu tipe yang suka mikir matang sebelum bertindak. Kamu jarang bikin keputusan asal asalan karena pengen tahu semua faktanya dulu."
+    },
+    xeno: {
+        en: "You have a unique way of looking at the world. People who think they know you well are often surprised by your out-of-the-box ideas.",
+        id: "Cara pandangmu beda dari orang kebanyakan. Orang yang ngerasa udah kenal banget sering kaget dengar ide idemu yang unik."
+    },
+    myon: {
+        en: "You bring a calm vibe wherever you go. When people around you are panicking, your relaxed energy helps them calm down too.",
+        id: "Pembawaanmu tenang banget. Kalau orang di sekitarmu lagi panik, energi santaimu itu tanpa disadari bikin mereka ikut tenang."
+    },
+    zeta: {
+        en: "You are always thinking a few steps ahead. You often have a strong gut feeling about how things will end up before they even happen.",
+        id: "Kamu selalu mikir beberapa langkah ke depan. Kamu sering punya firasat kuat soal ending suatu kejadian jauh sebelum itu terjadi."
+    },
+    dura: {
+        en: "You are emotionally tough and independent. You do not easily break under pressure because you know how to rely on yourself.",
+        id: "Mentalmu cukup kuat dan mandiri. Kamu nggak gampang down karena tekanan dari luar soalnya kamu tahu cara mengandalkan diri sendiri."
+    },
+    lume: {
+        en: "You value honesty above everything else. You have a knack for pointing out the truth when everyone else is confused.",
+        id: "Kamu sangat menghargai kejujuran. Kamu punya bakat buat ngasih pencerahan ke orang orang saat semuanya lagi pada bingung."
+    },
+    bary: {
+        en: "People naturally look up to you. Even when you are not trying to be the boss, others tend to follow your lead.",
+        id: "Orang orang secara alami segan sama kamu. Meskipun kamu nggak niat jadi bos, mereka cenderung ngikutin arahan atau pendapatmu."
+    },
+    rado: {
+        en: "Your mood easily spreads to others. If you are happy, the whole room feels light, but if you are upset, everyone feels it too.",
+        id: "Suasana hatimu gampang nular. Kalau kamu lagi senang, sekelilingmu ikut ceria, tapi kalau lagi bad mood semuanya pasti kerasa."
+    },
+    cyto: {
+        en: "You prefer to take things one step at a time. You believe in hard work and patience rather than just waiting for sudden luck.",
+        id: "Kamu suka proses yang pelan tapi pasti. Kamu lebih percaya kerja keras dan kesabaran, bukan cuma nunggu hoki sesaat."
+    },
+    nova: {
+        en: "You love fresh starts. You are not afraid to completely change your style, hobby, or mindset when you feel it is time to grow.",
+        id: "Kamu suka lembaran baru. Kamu nggak takut merombak gaya hidup, hobi, atau pola pikir kalau ngerasa udah waktunya berkembang."
+    },
+    pion: {
+        en: "You leave a strong impression on people. Even a short chat with you can sometimes change the way someone thinks about their life.",
+        id: "Kamu gampang ninggalin kesan mendalam. Obrolan singkat sama kamu kadang bisa ngerubah cara pandang seseorang soal hidupnya."
+    },
+    quox: {
+        en: "You are very flexible. You can act serious in one place and totally goofy in another, fitting perfectly into any friend group.",
+        id: "Kamu orangnya fleksibel banget. Bisa serius di satu tempat tapi super konyol di tempat lain, gampang nyambung di tongkrongan mana aja."
+    },
+    tach: {
+        en: "You are a fast thinker. Sometimes you get impatient because it takes a while for other people to understand your quick ideas.",
+        id: "Otakmu mikir cepat banget. Kadang kamu suka gemas sendiri nungguin orang lain buat paham ide idemu yang jalan duluan."
+    },
+    syra: {
+        en: "You hate drama and always try to keep the peace. You are usually the one who helps friends make up after a big argument.",
+        id: "Kamu malas sama drama dan maunya damai. Kamu biasanya yang jadi penengah kalau ada teman yang lagi musuhan."
+    },
+    viro: {
+        en: "When you get excited about a new hobby or idea, you make everyone else want to try it too. Your enthusiasm is very catchy.",
+        id: "Kalau kamu lagi semangat soal hobi atau ide baru, kamu bikin orang lain pengen ikutan juga. Antusiasmemu nular banget."
+    }
+};
+
+const vowels = ['a', 'i', 'u', 'e', 'o'];
+const stoneKeys = Object.keys(stonesData);
+
+let currentLang = 'en';
+let currentAnalysisData = [];
+let currentSlideIndex = 0;
+
+const langToggle = document.getElementById('langToggle');
+const brandText = document.getElementById('brandText');
+const titleText = document.getElementById('titleText');
+const subText = document.getElementById('subText');
+const nameInput = document.getElementById('nameInput');
+const actionBtn = document.getElementById('actionBtn');
+const inputPhase = document.getElementById('inputPhase');
+const resultPhase = document.getElementById('resultPhase');
+const resultOutput = document.getElementById('resultOutput');
+const resultLabel = document.getElementById('resultLabel');
+const profileLabel = document.getElementById('profileLabel');
+const resetBtn = document.getElementById('resetBtn');
+
+const slideContent = document.getElementById('slideContent');
+const slideIndicator = document.getElementById('slideIndicator');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+const getDiamondSvg = (color, sizeClass) => {
+    return `<svg class="${sizeClass} shrink-0" style="color:${color}" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 10l8 12 8-12z"/></svg>`;
+};
+
+function renderCarousel() {
+    if (currentAnalysisData.length === 0) return;
+    
+    const item = currentAnalysisData[currentSlideIndex];
+    const descText = stonesData[item.stone][currentLang];
+    
+    slideContent.innerHTML = `
+        <div class="text-xl font-serif-custom text-neutral-200 flex items-center gap-3 mb-6">
+            ${getDiamondSvg(item.color, 'w-5 h-5')} <span>${item.word}</span>
+        </div>
+        <div class="text-[13px] text-neutral-400 font-light tracking-wide leading-relaxed px-2">
+            ${descText}
+        </div>
+    `;
+    
+    slideIndicator.textContent = `${currentSlideIndex + 1} / ${currentAnalysisData.length}`;
+    
+    prevBtn.disabled = currentSlideIndex === 0;
+    nextBtn.disabled = currentSlideIndex === currentAnalysisData.length - 1;
+}
+
+function animateCarouselChange(direction) {
+    slideContent.classList.add('fading');
+    setTimeout(() => {
+        currentSlideIndex += direction;
+        renderCarousel();
+        slideContent.classList.remove('fading');
+    }, 300);
+}
+
+prevBtn.addEventListener('click', () => {
+    if (currentSlideIndex > 0) animateCarouselChange(-1);
+});
+
+nextBtn.addEventListener('click', () => {
+    if (currentSlideIndex < currentAnalysisData.length - 1) animateCarouselChange(1);
+});
+
+function renderResultOutput() {
+    resultOutput.innerHTML = '';
+    const topHtml = currentAnalysisData.map((item, index) => {
+        const isLast = index === currentAnalysisData.length - 1;
+        return `<span class="inline-flex items-center gap-2">${getDiamondSvg(item.color, 'w-5 h-5')} <span>${item.word}</span>${!isLast ? '<span class="text-neutral-700">,</span>' : ''}</span>`;
+    }).join(' ');
+    resultOutput.innerHTML = topHtml;
+}
+
+function updateUI() {
+    const texts = dict[currentLang];
+    brandText.textContent = texts.brand;
+    titleText.textContent = texts.title;
+    subText.textContent = texts.sub;
+    actionBtn.textContent = texts.btn;
+    langToggle.textContent = texts.toggle;
+    resultLabel.textContent = texts.result;
+    profileLabel.textContent = texts.profile;
+    resetBtn.textContent = texts.reset;
+    
+    if (!resultPhase.classList.contains('hidden') && currentAnalysisData.length > 0) {
+        renderResultOutput();
+        renderCarousel();
+    }
+}
+
+langToggle.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'id' : 'en';
+    updateUI();
+});
+
+function getRandomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getRandomColor() {
+    const hue = Math.floor(Math.random() * 360);
+    return `hsl(${hue}, 80%, 65%)`;
+}
+
+function processAnalysis(name) {
+    const cleanName = name.replace(/[^a-zA-Z]/g, '').toLowerCase();
+    currentAnalysisData = [];
+    currentSlideIndex = 0;
+    
+    for (let i = 0; i < cleanName.length; i += 2) {
+        const chunk = cleanName.substring(i, i + 2);
+        const stone = getRandomItem(stoneKeys);
+        let encodedWord = "";
+        
+        if (chunk.length === 2) {
+            const vowel = getRandomItem(vowels);
+            encodedWord = stone + chunk[0] + vowel + chunk[1];
+        } else {
+            encodedWord = stone + 'x' + chunk[0];
+        }
+        
+        const finalWord = encodedWord.charAt(0).toUpperCase() + encodedWord.slice(1);
+        currentAnalysisData.push({
+            word: finalWord,
+            stone: stone,
+            color: getRandomColor()
+        });
+    }
+}
+
+actionBtn.addEventListener('click', () => {
+    const val = nameInput.value.trim();
+    if (!val) return;
+
+    nameInput.blur(); 
+    
+    const texts = dict[currentLang];
+    actionBtn.textContent = texts.processing;
+    actionBtn.disabled = true;
+    actionBtn.classList.add('opacity-40');
+
+    setTimeout(() => {
+        processAnalysis(val);
+        renderResultOutput();
+        renderCarousel();
+        
+        inputPhase.classList.add('hidden');
+        resultPhase.classList.remove('hidden');
+        resultPhase.classList.add('fade-in');
+        
+        actionBtn.textContent = texts.btn;
+        actionBtn.disabled = false;
+        actionBtn.classList.remove('opacity-40');
+    }, 1200);
+});
+
+resetBtn.addEventListener('click', () => {
+    nameInput.value = '';
+    resultPhase.classList.add('hidden');
+    resultPhase.classList.remove('fade-in');
+    inputPhase.classList.remove('hidden');
+    currentAnalysisData = [];
+    currentSlideIndex = 0;
+});
+
+updateUI();
+</script>
+</body>
+</html>
